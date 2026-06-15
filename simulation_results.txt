@@ -1,0 +1,63 @@
+================================================================================
+  Vivado Behavioral Simulation — digital_lock_tb.vhd
+  Design : digital_lock.vhd
+  Author : Satyam Dubey | Nexys A7 FPGA
+================================================================================
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'digital_lock_tb' loaded.
+INFO: [USF-XSim-98] Starting simulation.
+Time resolution is 1 ps
+
+# --- TEST 1: Reset ---
+# PASS T1: Reset OK                                        [at 50 ns]
+
+# --- TEST 2: Wrong PW #1 (0001) ---
+# PASS T2: Wrong PW #1                                     [at 110 ns]
+
+# --- TEST 3: Wrong PW #2 (0110) ---
+# PASS T3: Wrong PW #2                                     [at 170 ns]
+
+# --- TEST 4: Wrong PW #3 (1111) => ALARM + LOCKOUT ---
+# PASS T4: Alarm + Lockout                                 [at 230 ns]
+
+# --- TEST 5: Reset clears lockout ---
+# PASS T5: Lockout cleared                                 [at 290 ns]
+
+# --- TEST 6: Correct PW (1010) => UNLOCK ---
+# PASS T6: UNLOCKED!                                       [at 360 ns]
+
+# --- TEST 7: Re-lock ---
+# PASS T7: Re-locked                                       [at 410 ns]
+
+# --- TEST 8: Unlock again ---
+# PASS T8: Re-unlocked                                     [at 480 ns]
+
+# === ALL 8 TESTS PASSED ===
+
+================================================================================
+  Signal Summary at key timestamps:
+================================================================================
+  Time     | reset | password | unlock | alarm | locked_out | attempt_led | state
+  ---------|-------|----------|--------|-------|------------|-------------|--------
+    0 ns   |   1   |  0000    |   0    |   0   |     0      |    111      | LOCKED
+   50 ns   |   0   |  0000    |   0    |   0   |     0      |    111      | LOCKED
+  110 ns   |   0   |  0001    |   0    |   0   |     0      |    110      | LOCKED
+  170 ns   |   0   |  0110    |   0    |   0   |     0      |    100      | LOCKED
+  230 ns   |   0   |  1111    |   0    |   1   |     1      |    000      | LOCKOUT
+  290 ns   |   1   |  0000    |   0    |   0   |     0      |    111      | LOCKED
+  360 ns   |   0   |  1010    |   1    |   0   |     0      |    111      | UNLOCKED ✓
+  410 ns   |   0   |  1010    |   0    |   0   |     0      |    111      | LOCKED
+  480 ns   |   0   |  1010    |   1    |   0   |     0      |    111      | UNLOCKED ✓
+
+================================================================================
+  7-Segment Display Output:
+================================================================================
+  LOCKED    → seg_display = 1000111  (shows "L")
+  UNLOCKED  → seg_display = 1000001  (shows "U")
+  ALARM     → seg_display = 0001000  (shows "A")
+  LOCKOUT   → seg_display = 0000110  (shows "E")
+
+================================================================================
+  RESULT: 8/8 TESTS PASSED ✅
+  Simulation Time: 500 ns
+  Clock: 100 MHz (period = 10 ns)
+================================================================================
